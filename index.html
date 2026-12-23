@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora Global Platform | Enterprise Tech, Academics & Science</title>
+    <meta name="description" content="Nexora Global Platform - Universal Enterprise Hub for Tech, Software Engineering, Mathematics, AI, Cybersecurity, Live Finance, and Interactive Learning.">
+    <meta name="keywords" content="Nexora, Calculus, HTML,JavaScript,Colleges C++, Cybersecurity, AI Models, STEM Education, Online Tutoring">
+    <meta name="author" content="Nexora Team">
+    <meta name="author" content="Seid Muhammed-Nexora Global">
+    <!--Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!------Main stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Progressive Web App Manifest -->
+    <link rel="manifest" href="data:application/manifest+json,{
+        \" name\ ": \"Nexora Global Enterprise\ ",
+        \"short_name\ ": \"Nexora\ ",
+        \"start_url\ ": \".\ ",
+        \"display\ ": \"standalone\ ",
+        \"background_color\ ": \"#0f172a\ ",
+        \"theme_color\ ": \"#0284c7\ "
+    }">
+
+    <!-- Firebase Backend SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+
+    <!-- Universal Google Translate -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</head>
+
+<body>
+
+    <!-- Left Sidebar -->
+    <aside class="left-sidebar">
+        <div>
+            <div class="logo">NEXORA GLOBAL</div>
+            <ul class="nav-links">
+                <li class="nav-item active" onclick="switchTab('dash')">🌐 Dashboard</li>
+                <li class="nav-item" onclick="switchTab('academics')">📚 Academic Subjects <span class="badge-pro">NEW</span></li>
+                <li class="nav-item" onclick="switchTab('tech')">💻 Tech, AI & Labs</li>
+                <li class="nav-item" onclick="switchTab('science')">🚀 Science (Live)</li>
+                <li class="nav-item" onclick="switchTab('finance')">📈 Finance & Crypto</li>
+                <li class="nav-item" onclick="switchTab('courses')">🎓 Tutoring & Classes <span class="badge-pro">BIZ</span></li>
+                <li class="nav-item" onclick="switchTab('education')">🛠 Interactive Tools</li>
+                <li class="nav-item" onclick="switchTab('pricing')">💎 Subscriptions</li>
+                <li class="nav-item" onclick="switchTab('chat')">💬 Global Chat Room</li>
+            </ul>
+        </div>
+        <div class="sidebar-footer">
+            Nexora Academic v6.0<br>© 2026 Nexora Platform Hub
+        </div>
+    </aside>
+
+    <!-- Main Section -->
+    <main class="main-content">
+
+        <!-- Live Market Ticker -->
+        <div class="ticker-bar">
+            <span id="cryptoTicker">🔥 LIVE MARKET: Loading Market Data...</span>
+            <span id="userProfileStatus">Status: Guest User</span>
+        </div>
+
+        <!-- Top Header -->
+        <header class="top-header">
+            <h2 id="headerTitle">Nexora Global Platform</h2>
+
+            <div class="header-search">
+                <input type="text" id="globalSearch" onkeyup="filterCards()" placeholder="Search subjects & topics...">
+            </div>
+
+            <div class="header-controls">
+                <div id="google_translate_element"></div>
+                <button class="btn-upgrade" onclick="switchTab('pricing')">Get Pro</button>
+                <button class="btn-auth" id="authBtn" onclick="openAuthModal()">Sign In</button>
+                <button class="btn-dark" onclick="toggleDarkMode()">🌙</button>
+            </div>
+        </header>
+
+        <!-- 1. DASHBOARD -->
+        <div id="tab-dash" class="app-section">
+            <h3>🌐 Universal Academic & Technology Hub</h3>
+            <p>Welcome to Nexora Ecosystem!</p>
+
+            <div class="sub-grid">
+                <div class="sub-card">
+                    <h4>Enterprise Platform Architecture</h4>
+                    <p>Combining high-level mathematics, web development frameworks, cybersecurity protocols, and live financial telemetry in a single learning ecosystem.</p>
+                </div>
+                <div class="sub-card">
+                    <h4>Global STEM Learning Network</h4>
+                    <p>Designed for high school students, web developers, and researchers seeking structured subject modules and interactive coding tools.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. ACADEMIC SUBJECTS -->
+        <div id="tab-academics" class="app-section hidden">
+            <h3>📚 Core Academic Subjects & STEM Curriculum</h3>
+            <div class="sub-grid">
+                <div class="sub-card">
+                    <div>
+                        <span class="subject-tag">MATHEMATICS</span>
+                        <h4>Calculus: Derivatives & Integrals</h4>
+                    </div>
+                    <p>Master integration techniques, trigonometric substitutions, limits, and differential calculus step-by-step.</p>
+                    <button class="btn-auth" style="font-size:11px;">Open Calculus Module</button>
+                </div>
+                <div class="sub-card">
+                    <div>
+                        <span class="subject-tag">COMPUTER SCIENCE</span>
+                        <h4>Frontend Architecture (HTML, CSS, JS)</h4>
+                    </div>
+                    <p>Learn semantic tags, responsive Flexbox/Grid layouts, DOM manipulation, and dynamic web applications.</p>
+                    <button class="btn-auth" style="font-size:11px;">Open Web Dev Module</button>
+                </div>
+                <div class="sub-card">
+                    <div>
+                        <span class="subject-tag">PROGRAMMING</span>
+                        <h4>C++ Fundamentals & Syntax</h4>
+                    </div>
+                    <p>Understand variables, control loops, functions, pointer mechanics, and memory allocation structures.</p>
+                    <button class="btn-auth" style="font-size:11px;">Open C++ Module</button>
+                </div>
+                <div class="sub-card">
+                    <div>
+                        <span class="subject-tag">CYBERSECURITY</span>
+                        <h4>Digital Forensics & Network Defense</h4>
+                    </div>
+                    <p>Study network packet capture, threat investigation, security frameworks, and defensive lab scenarios.</p>
+                    <button class="btn-auth" style="font-size:11px;">Open Security Module</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. TECH & AI -->
+        <div id="tab-tech" class="app-section hidden">
+            <h3>💻 Applied Technology & Developer Labs</h3>
+            <div class="sub-grid">
+                <div class="sub-card">
+                    <h4>Nexora Web App Framework</h4>
+                    <p>Building responsive web solutions with modular JavaScript and real-time backend integrations.</p>
+                </div>
+                <div class="sub-card">
+                    <h4>TryHackMe Security Scenarios</h4>
+                    <p>Hands-on practice with specialized defensive and investigative security lab setups.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. LIVE SCIENCE -->
+        <div id="tab-science" class="app-section hidden">
+            <h3>🚀 Live Spaceflight News (API Stream)</h3>
+            <div class="sub-grid" id="spaceNewsContainer">
+                <p>Fetching real-time astronomical research...</p>
+            </div>
+        </div>
+
+        <!-- 5. LIVE FINANCE -->
+        <div id="tab-finance" class="app-section hidden">
+            <h3>📈 Financial Markets & Crypto Telemetry</h3>
+            <div class="sub-grid" id="cryptoCardsContainer">
+                <p>Connecting to exchange data streams...</p>
+            </div>
+        </div>
+
+        <!-- 6. TUTORING & CLASSES BUSINESS -->
+        <div id="tab-courses" class="app-section hidden">
+            <h3>🎓 Nexora Academy: Group Tutoring Program</h3>
+            <p style="font-size:13px; color:#64748b;">Tutoring classes for Grades 5 to 10 with a maximum of 10 students per group.</p>
+            <div class="sub-grid">
+                <div class="sub-card">
+                    <h4>Grade 5 - 10 HTML & Web Basics</h4>
+                    <p>Interactive group classes focused on learning HTML tags, web page creation, and publishing sites online.</p>
+                    <p style="font-weight:bold; color:#0284c7; margin-bottom:10px;">Price: $25 / Student</p>
+                    <button class="btn-auth" onclick="openAuthModal()">Book Group Seat</button>
+                </div>
+                <div class="sub-card">
+                    <h4>Grade 9 - 12 Calculus & STEM Prep</h4>
+                    <p>Structured problem-solving sessions for high school calculus, derivatives, and linear equations.</p>
+                    <p style="font-weight:bold; color:#0284c7; margin-bottom:10px;">Price: $35 / Student</p>
+                    <button class="btn-auth" onclick="openAuthModal()">Book Group Seat</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. INTERACTIVE TOOLS -->
+        <div id="tab-education" class="app-section hidden">
+            <h3>🛠 Interactive HTML/CSS Code Sandbox</h3>
+            <div class="sub-card code-playground">
+                <h4>💻 Live Real-Time Studio</h4>
+                <textarea id="htmlInput" onkeyup="runCodePlayground()"><div style="background:#0f172a; color:#38bdf8; text-align:center; padding:20px; border-radius:10px;">
+  <h2>Nexora Academic Playground</h2>
+  <p style="color:#ffffff;">Practice your HTML code live in your browser!</p>
+</div></textarea>
+                <iframe id="codePreviewFrame"></iframe>
+            </div>
+        </div>
+
+        <!-- 8. SUBSCRIPTIONS -->
+        <div id="tab-pricing" class="app-section hidden">
+            <h3>💎 Nexora Platform Memberships</h3>
+            <div class="sub-grid">
+                <div class="sub-card">
+                    <h4>Basic Plan ($0)</h4>
+                    <p>Access to public subject overview and code playground.</p>
+                </div>
+                <div class="sub-card">
+                    <h4>Pro Student ($10/mo)</h4>
+                    <p>Full access to Calculus modules, C++ labs, and Live APIs.</p>
+                    <button class="btn-upgrade" onclick="openAuthModal()">Subscribe Pro</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. GLOBAL CHAT ROOM -->
+        <div id="tab-chat" class="app-section hidden">
+            <h3>💬 Nexora Universal Chat Engine</h3>
+            <div class="chat-container">
+                <div class="chat-messages" id="chatBox">
+                    <div class="chat-message system">
+                        <span>Nexora Bot:</span> Welcome to the Global Network! Sign in to join the conversation.
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <button class="btn-icon" onclick="startSpeechRecognition()" title="Voice to Text">🎙️</button>
+                    <button class="btn-icon" onclick="openCameraModal()" title="Open Camera">📷</button>
+                    <input type="file" id="fileInput" style="display:none" onchange="handleFileUpload(this)">
+                    <button class="btn-icon" onclick="document.getElementById('fileInput').click()" title="Attach File">📎</button> [8/11/2026 6:11 PM] ( سعيد محمد): <input type="text" id="chatInput" placeholder="Type a message to the world..." onkeypress="handleKeyPress(event)">
+                    <button class="btn-primary" onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h3 id="modalTitle">Welcome to Nexora Ecosystem</h3>
+            <p id="modalDesc">Enter your details to access the global network.</p>
+
+            <div class="input-group">
+                <input type="email" id="authEmail" placeholder="Email Address" required>
+                <input type="password" id="authPassword" placeholder="Password" required>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeAuthModal()">Cancel</button>
+                <button class="btn-primary" id="submitAuthBtn" onclick="handleAuthSubmit()">Sign In / Register</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Camera Modal -->
+    <div id="videoModal" class="modal-overlay hidden">
+        <div class="modal-card" style="width: 80%; max-width: 500px; text-align: center;">
+            <h3>Live Camera Preview</h3>
+            <video id="liveVideo" autoplay playsinline style="width:100%; border-radius:10px; background:#000; margin-top: 10px;"></video>
+            <div class="modal-actions" style="margin-top: 15px; justify-content: center;">
+                <button class="btn-secondary" onclick="closeCameraModal()">Close Camera</button>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <!--Social Medial Community Section-->
+        <section class="nexora-social">
+            <h2>Join Nexora Global</h2>
+            <p>Follow us and be part of the future of learning and teaching.</p>
+            <div class="social-links">
+                <a href="https://t.me/SM743401" target="_black" rel="noopener noreferrer" class="social-btn telegram" aria-label="Telegram">
+                    <i class="fa-brands fa-telegram"></i>telegram
+                </a>
+                <br>
+                <a href="https://www.youtube.com/@SeidSoftware" target="_black" rel="noopener noreferre" class="social-btn youtube" aria-label="Youtube">
+                    <i class="fa-brands fa-youtube"></i>youtube
+                </a>
+                <br>
+                <a href="https://www.tiktok.com/@seid.muh6" target="_black" rel="noopener noreferrer" class="social-btn tiktok" aria-label="TikTok">
+                    <i class="fa-brands fa-tiktok"></i>Tiktok
+                </a>
+                <br>
+                <a href="https://wa.me/251938536812" target="_black" rel="noopener noreferrer" class="social-btn whatsapp" aria-label="whatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>whatsapp
+                </a>
+                <br>
+
+                <a href="https://www.instagram.com/seidm2910" target="_black" rel="noopener noreferrer" class="social-btn instagram" aria-label="instagram">
+                    <i class="fa-brands fa-instagram"></i>instagram
+                </a>
+                <br>
+                <a href="https://www.linkedin.com/in/seid-muhammed-332178458" target="_black" rel="noopener noreferrer" class="social-btn linkedin" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin"></i>LinkedIn
+                </a>
+            </div>
+        </section>
+    </main>
+    <!-- main Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
